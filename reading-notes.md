@@ -11,11 +11,11 @@
 ## Article 2: Dev Environment for CORS & Live APIs (wisp.blog)
 - Fix 1 + its trade-off: Use Vite's built-in proxy feature. The trade-off is that it only works with Vite's dev server.
 - Fix 2 + its trade-off: Using Browser extensions. The trade-off is that this is a quick solution only meant for testing and debugging.
-- Which fix is best long-term, and why: Use server side CORS config. It is the best long term because the server is the one asking for permission and not another browser. I originally thought a proxy was the long-term fix but it only exists in dev. Server-side CORS is the permanent one since you control the backend.
+- Which fix is best long-term, and why: Use server side CORS config. It is the best long term because the browser is the one asking for permission and the server gives permission. I originally thought a proxy was the long-term fix but it only exists in dev. Server-side CORS is the permanent one since you control the backend.
 - What it says about .env: It says that it stores the API address in a variable like `VITE_API_URL` and suggest pushing a `.env.example` file for the team to see.
 
 
 ## Video: React Proxy | Easiest Fix to CORS Error
 - Where the proxy setting goes: When using React App add the proxy to your `package.json` or when using VITE add it to the `config` file. 
-- What URL I fetch after adding it: You will be fetching the frontend server by forwarding all requests to the backend
+- What URL I fetch after adding it: I fetch just the path, like /api/users, and the dev server forwards it to Express
 - Trade-off (when does this NOT help?): Since the proxy lives in the dev server it only helps when the dev server is running . It doesn't help when the app is live, when they live on different sites or when another app calls the API.
